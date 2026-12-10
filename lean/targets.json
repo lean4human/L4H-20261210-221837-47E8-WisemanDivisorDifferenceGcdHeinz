@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221837-47E8-WisemanDivisorDifferenceGcdHeinz",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ be an integer and write its positive divisors as $1=d_0<d_1<\\cdots<d_k=n$. For $1\\le i\\le k$, put $\\Delta_i=d_i-d_{i-1}$. Define\n$$\na(n)=\\gcd_{0\\le i\\le k}(d_i-1),\\qquad\nH(n)=\\prod_{i=1}^{k}p_{\\Delta_i},\n$$\nwhere $p_j$ is the $j$th prime and $p_1=2$. In the product, each gap contributes a factor, including repeated gaps. Thus $a(n)$ is OEIS A258409 and $H(n)$ is OEIS A328023. For $m\\ge 2$, write $I(m)=\\gcd\\{j\\ge1:p_j\\mid m\\}$, the function in OEIS A289508.\n\nProve Wiseman’s conjecture that for every integer $n\\ge 2$,\n$$\na(n)=I(H(n))=\\gcd_{1\\le i\\le k}\\Delta_i.\n$$",
+          "title": "Wiseman’s identity for divisor gaps and their Heinz number",
+          "value": "The identity relates arithmetic on positive divisors to the ordered gaps between them and shows how to recover their greatest common divisor from a prime-product encoding."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$ 为整数，将它的正约数按递增顺序记为 $1=d_0<d_1<\\cdots<d_k=n$。对 $1\\le i\\le k$，令 $\\Delta_i=d_i-d_{i-1}$。定义\n$$\na(n)=\\gcd_{0\\le i\\le k}(d_i-1),\\qquad\nH(n)=\\prod_{i=1}^{k}p_{\\Delta_i},\n$$\n其中 $p_j$ 是第 $j$ 个素数，且 $p_1=2$。乘积对每次出现的约数差各取一个因子，包括重复出现的差值。因此，$a(n)$ 是 OEIS A258409，$H(n)$ 是 OEIS A328023。对 $m\\ge 2$，记 $I(m)=\\gcd\\{j\\ge1:p_j\\mid m\\}$，即 OEIS A289508 所定义的函数。\n\n证明 Wiseman 的猜想。对每个整数 $n\\ge 2$，都有\n$$\na(n)=I(H(n))=\\gcd_{1\\le i\\le k}\\Delta_i.\n$$",
+          "title": "Wiseman 的相邻约数差与 Heinz 数恒等式",
+          "value": "该恒等式将正约数的算术性质与相邻约数的差值联系起来，并说明如何从素数乘积编码中恢复这些差值的最大公约数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A258409, Comments, Gus Wiseman’s conjecture of 16 October 2019. Offset gives the starting index.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman proposed the identity in Ivan Neretin’s OEIS entry. The Trureturing Blueprint gives a full Lean proof in Theorem 1.6 of Wiseman’s Divisor-Difference GCD Identity.",
+        "revision": "c0cc888355c004c6ece232ffd3ed9296fc8fdacc",
+        "sha256": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5"
+      },
+      "state": "preparing",
+      "target_digest": "846904975243f897eed830fb4b44584ca2093c342acb43b969b456d01dbccbde"
+    }
+  }
 }
