@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer",
+      "id": "sequence-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write its positive divisors as $1=d_0<d_1<\\cdots<d_k=n$. For $1\\le i\\le k$, put $\\Delta_i=d_i-d_{i-1}$.",
+      "id": "ordered-divisors-and-successive-gaps",
+      "lean_fragment": "let divisors := n.divisors.sort (· ≤ ·)\n    let gaps := divisors.zipWith (fun x y => y - x) divisors.tail",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\gcd_{0\\le i\\le k}(d_i-1),\\qquad",
+      "id": "divisor-minus-one-gcd",
+      "lean_fragment": "let divisorMinusOneGcd := n.divisors.gcd (fun d => d - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(n)=\\prod_{i=1}^{k}p_{\\Delta_i},\n$$\nwhere $p_j$ is the $j$th prime and $p_1=2$. In the product, each gap contributes a factor, including repeated gaps.",
+      "id": "heinz-prime-product",
+      "lean_fragment": "let heinzNumber := (gaps.map (fun d => Nat.nth Nat.Prime (d - 1))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 2$, write $I(m)=\\gcd\\{j\\ge1:p_j\\mid m\\}$, the function in OEIS A289508.",
+      "id": "prime-index-decoding",
+      "lean_fragment": "heinzNumber.primeFactors.gcd Nat.primeCounting",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The offset of A258409 is $2$. For every allowed $n$, the divisors include $1$ and $n$, so at least one positive gap occurs and $H(n)\\ge 2$.",
+      "id": "first-index-and-nonempty-gaps",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    let divisors := n.divisors.sort (· ≤ ·)\n    let gaps := divisors.zipWith (fun x y => y - x) divisors.tail",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=I(H(n))=\\gcd_{1\\le i\\le k}\\Delta_i.",
+      "id": "complete-three-term-identity",
+      "lean_fragment": "divisorMinusOneGcd = heinzNumber.primeFactors.gcd Nat.primeCounting ∧\n      divisorMinusOneGcd = gaps.toFinset.gcd id",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c0cc888355c004c6ece232ffd3ed9296fc8fdacc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the full three-term identity for every natural number from two onward and uses one-based prime indices to connect the gap multiset to its Heinz encoding.",
+      "credit": "Gus Wiseman proposed the identity in 2019 in the OEIS entry authored by Ivan Neretin. The Trureturing Blueprint records a later Lean proof as Theorem 1.6.",
+      "motivation": "The conjecture asks whether the greatest common divisor of the positive divisors after subtracting one can also be read from consecutive divisor gaps and from the prime factors of their Heinz number.",
+      "statement": "Let $n\\ge 2$ be an integer and write its positive divisors as $1=d_0<d_1<\\cdots<d_k=n$. For $1\\le i\\le k$, put $\\Delta_i=d_i-d_{i-1}$. Define\n$$\na(n)=\\gcd_{0\\le i\\le k}(d_i-1),\\qquad\nH(n)=\\prod_{i=1}^{k}p_{\\Delta_i},\n$$\nwhere $p_j$ is the $j$th prime and $p_1=2$. In the product, each gap contributes a factor, including repeated gaps. Thus $a(n)$ is OEIS A258409 and $H(n)$ is OEIS A328023. For $m\\ge 2$, write $I(m)=\\gcd\\{j\\ge1:p_j\\mid m\\}$, the function in OEIS A289508.\n\nProve Wiseman’s conjecture that for every integer $n\\ge 2$,\n$$\na(n)=I(H(n))=\\gcd_{1\\le i\\le k}\\Delta_i.\n$$",
+      "title": "Wiseman’s identity for divisor gaps and their Heinz number"
+    },
+    "zh": {
+      "contribution": "Lean 陈述涵盖从二开始的每个自然数及三项恒等式的两个等式。构造 Heinz 数时按差值的每次出现乘入对应素数，解码时使用从一开始计数的素数下标。",
+      "credit": "Gus Wiseman 于 2019 年在 Ivan Neretin 撰写的 OEIS A258409 条目的评论栏提出此恒等式。Trureturing Blueprint 的定理 1.6 记录了后续 Lean 证明。",
+      "motivation": "这项猜想询问，把每个正约数减一后得到的最大公约数，是否既能直接从相邻约数的差值求得，也能从这些差值所构成的 Heinz 数的素因子下标求得。",
+      "statement": "设 $n\\ge 2$ 为整数，将它的正约数按递增顺序记为 $1=d_0<d_1<\\cdots<d_k=n$。对 $1\\le i\\le k$，令 $\\Delta_i=d_i-d_{i-1}$。定义\n$$\na(n)=\\gcd_{0\\le i\\le k}(d_i-1),\\qquad\nH(n)=\\prod_{i=1}^{k}p_{\\Delta_i},\n$$\n其中 $p_j$ 是第 $j$ 个素数，且 $p_1=2$。乘积对每次出现的约数差各取一个因子，包括重复出现的差值。因此，$a(n)$ 是 OEIS A258409，$H(n)$ 是 OEIS A328023。对 $m\\ge 2$，记 $I(m)=\\gcd\\{j\\ge1:p_j\\mid m\\}$，即 OEIS A289508 所定义的函数。\n\n证明 Wiseman 的猜想。对每个整数 $n\\ge 2$，都有\n$$\na(n)=I(H(n))=\\gcd_{1\\le i\\le k}\\Delta_i.\n$$",
+      "title": "Wiseman 的相邻约数差与 Heinz 数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221837-47E8-WisemanDivisorDifferenceGcdHeinz",
+  "review_scope": {
+    "boundary_cases": "The first input is two, whose divisor list is one and two. Its single gap is one, the Heinz number is two and the three compared gcd values are all one.",
+    "correspondence": {
+      "conclusion": "The shifted-divisor gcd equals both the decoded Heinz value and the gcd of consecutive divisor differences, at every admissible index.",
+      "correspondence": "The natural-number subtraction matches the positive integer differences on the stated domain. The gap list retains multiplicities for the product and its finite set suffices for taking the gcd.",
+      "definitions": "The target uses all positive divisors, sorted adjacent gaps, the shifted-divisor gcd, the product indexed by each occurrence of a gap and the gcd of one-based prime-factor indices.",
+      "hypotheses": "The only independent assumption is that the sequence index is at least two. Positivity and nonemptiness needed for the encoding and decoding follow on this domain.",
+      "reviewer": "site-review-mnQFtuUVLVoPPopqJdSCZIg7o1Ty2V-1b_Ym9_Lphak",
+      "scope": "The target covers the entire conjecture stated by Wiseman in one comment. The separately attributed conjectures of Michel Marcus and Thomas Ordowski concern different expressions.",
+      "source_statement": "The Name, Offset and Gus Wiseman’s comment of 16 October 2019 in OEIS A258409 give the original three-term identity, with the middle term defined by the two linked sequence entries."
+    },
+    "dependencies": "The frozen target imports Mathlib NumberTheory PrimeCounting and uses its natural divisor, prime enumeration, factor set and counting operations together with list and finite-set operations.",
+    "domains": "The source integers at least two and the Lean natural numbers at least two describe the same inputs. Decoding is used only at the Heinz product, a natural number at least two.",
+    "nonvacuity": "One and the input are distinct positive divisors at every admissible index, so the sorted list has a positive gap and the Heinz product has a prime factor.",
+    "preparer": "site-publication-c0cc888355c004c6ece232ffd3ed9296fc8fdacc",
+    "reviewer": "site-review-mnQFtuUVLVoPPopqJdSCZIg7o1Ty2V-1b_Ym9_Lphak",
+    "source_sha256": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5",
+    "target_digest": "846904975243f897eed830fb4b44584ca2093c342acb43b969b456d01dbccbde"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A258409, Comments, Gus Wiseman’s conjecture of 16 October 2019. Offset gives the starting index.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman proposed the identity in Ivan Neretin’s OEIS entry. The Trureturing Blueprint gives a full Lean proof in Theorem 1.6 of Wiseman’s Divisor-Difference GCD Identity.",
+    "revision": "c0cc888355c004c6ece232ffd3ed9296fc8fdacc",
+    "sha256": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5"
+  },
+  "source_digest": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5",
+  "sources": {
+    "README.md": {
+      "sha256": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.PrimeCounting\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let divisors := n.divisors.sort (· ≤ ·)\n    let gaps := divisors.zipWith (fun x y => y - x) divisors.tail\n    let divisorMinusOneGcd := n.divisors.gcd (fun d => d - 1)\n    let heinzNumber := (gaps.map (fun d => Nat.nth Nat.Prime (d - 1))).prod\n    divisorMinusOneGcd = heinzNumber.primeFactors.gcd Nat.primeCounting ∧\n      divisorMinusOneGcd = gaps.toFinset.gcd id\n",
+    "state": "preparing",
+    "target_digest": "846904975243f897eed830fb4b44584ca2093c342acb43b969b456d01dbccbde"
+  },
+  "target_id": "proposition"
+}
