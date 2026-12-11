@@ -24,6 +24,30 @@
           "value": "该恒等式将正约数的算术性质与相邻约数的差值联系起来，并说明如何从素数乘积编码中恢复这些差值的最大公约数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first input is two, whose divisor list is one and two. Its single gap is one, the Heinz number is two and the three compared gcd values are all one.",
+        "correspondence": {
+          "conclusion": "The shifted-divisor gcd equals both the decoded Heinz value and the gcd of consecutive divisor differences, at every admissible index.",
+          "correspondence": "The natural-number subtraction matches the positive integer differences on the stated domain. The gap list retains multiplicities for the product and its finite set suffices for taking the gcd.",
+          "definitions": "The target uses all positive divisors, sorted adjacent gaps, the shifted-divisor gcd, the product indexed by each occurrence of a gap and the gcd of one-based prime-factor indices.",
+          "hypotheses": "The only independent assumption is that the sequence index is at least two. Positivity and nonemptiness needed for the encoding and decoding follow on this domain.",
+          "reviewer": "site-review-mnQFtuUVLVoPPopqJdSCZIg7o1Ty2V-1b_Ym9_Lphak",
+          "scope": "The target covers the entire conjecture stated by Wiseman in one comment. The separately attributed conjectures of Michel Marcus and Thomas Ordowski concern different expressions.",
+          "source_statement": "The Name, Offset and Gus Wiseman’s comment of 16 October 2019 in OEIS A258409 give the original three-term identity, with the middle term defined by the two linked sequence entries."
+        },
+        "dependencies": "The frozen target imports Mathlib NumberTheory PrimeCounting and uses its natural divisor, prime enumeration, factor set and counting operations together with list and finite-set operations.",
+        "domains": "The source integers at least two and the Lean natural numbers at least two describe the same inputs. Decoding is used only at the Heinz product, a natural number at least two.",
+        "evidence": {
+          "audit_sha256": "4629d9875cb2769054164c4fde0b6be476a48fcea58c2764bde777bedfa666f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3871eb5ad9b34bc773bcdf76ebd3d08b23cc5c284c6a5ead71ff1ec269b30bff"
+        },
+        "nonvacuity": "One and the input are distinct positive divisors at every admissible index, so the sorted list has a positive gap and the Heinz product has a prime factor.",
+        "preparer": "site-publication-c0cc888355c004c6ece232ffd3ed9296fc8fdacc",
+        "reviewer": "site-review-mnQFtuUVLVoPPopqJdSCZIg7o1Ty2V-1b_Ym9_Lphak",
+        "source_sha256": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5",
+        "target_digest": "846904975243f897eed830fb4b44584ca2093c342acb43b969b456d01dbccbde"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "c0cc888355c004c6ece232ffd3ed9296fc8fdacc",
         "sha256": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "846904975243f897eed830fb4b44584ca2093c342acb43b969b456d01dbccbde"
     }
   }
