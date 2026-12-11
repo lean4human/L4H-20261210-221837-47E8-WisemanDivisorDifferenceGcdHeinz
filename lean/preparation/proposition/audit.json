@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one lie below the offset, and two is included as the first index.",
+      "clause": "sequence-domain",
+      "conclusion": "The universal implication in Lean encloses both equalities, so neither is restricted to any narrower class of admissible inputs.",
+      "definitions": "The sequence index is the same natural-number input as the integer in the README, since every integer at least two is a natural number.",
+      "dependencies": "The domain uses natural numbers and their ordinary order. The implication applies to the five arithmetic expressions in the target.",
+      "hypotheses": "The sole premise is the lower bound given by the first component of the OEIS sequence offset.",
+      "nonvacuity": "Two satisfies the premise and its divisors one and two give a single positive gap.",
+      "quantifiers": "The conjunction is required for every input greater than or equal to two, with both equalities at each such input.",
+      "scope_and_credit": "The lower bound comes from the offset of Ivan Neretin’s OEIS entry. Gus Wiseman’s dated comment supplies the conjecture at these indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A divisor list of length two yields one difference. Strict increase makes natural-number subtraction agree with the positive integer difference.",
+      "clause": "ordered-divisors-and-successive-gaps",
+      "conclusion": "The resulting gap list has the same order, values and multiplicities as the indexed differences in the manuscript.",
+      "definitions": "The sorted divisor finset is strictly increasing because its members are distinct. Zipping the list with its tail subtracts each earlier divisor from the following divisor.",
+      "dependencies": "The target uses the natural-number divisor finset, finite sorting, list tails and pairwise zipping.",
+      "hypotheses": "The lower bound makes the input positive. Its divisor set therefore contains the distinct endpoints one and the input itself.",
+      "nonvacuity": "The distinct endpoints ensure at least one pair of neighboring divisors and hence a nonempty gap list.",
+      "quantifiers": "At every allowed input the sorted list contains all positive divisors, and each consecutive pair contributes one gap.",
+      "scope_and_credit": "Successive differences are the third term in Wiseman’s OEIS comment and supply the multiset in the linked entry A328023.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor one contributes zero and the final divisor contributes a positive value because the input is at least two.",
+      "clause": "divisor-minus-one-gcd",
+      "conclusion": "This definition is the common left-hand value in both target equalities and gives the value named by OEIS A258409.",
+      "definitions": "The finite-set gcd applies subtraction by one to every positive divisor. The divisor order is immaterial for this gcd.",
+      "dependencies": "The target uses Mathlib’s natural divisor finset and the standard finite-set gcd on natural numbers.",
+      "hypotheses": "Every divisor entering the expression is positive, so subtraction by one in Lean has the intended integer value.",
+      "nonvacuity": "The divisor set is inhabited and contributes the positive input minus one among its gcd arguments.",
+      "quantifiers": "At each admissible input the gcd ranges over the entire divisor set, including both endpoints of the listed divisors.",
+      "scope_and_credit": "The shifted-divisor gcd comes from the Name field of Ivan Neretin’s entry. Wiseman’s comment connects it to the other two terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single gap yields a single prime. Repeated equal gaps repeat a factor in the product, including repeated gaps of size one.",
+      "clause": "heinz-prime-product",
+      "conclusion": "The resulting natural number is the Heinz encoding of the multiset of gaps, with multiplicities retained in its prime exponents.",
+      "definitions": "A gap of size one gives the first prime. A positive gap indexes the prime enumeration at its size minus one because Nat.nth is zero-based.",
+      "dependencies": "The encoding uses list map and product and Mathlib’s enumeration of the natural numbers satisfying Nat.Prime.",
+      "hypotheses": "Each gap is strictly positive by the divisor ordering, which makes the shift to a zero-based index valid.",
+      "nonvacuity": "At least one gap occurs and every factor is prime, so each admissible product is at least two.",
+      "quantifiers": "For each admissible input the product takes one factor for every occurrence in the entire ordered gap list.",
+      "scope_and_credit": "Wiseman includes this encoding through the link to OEIS A328023. The fixed dossier and Blueprint Definition 1.4 record the Heinz prime-product convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime value supplies a singleton prime-factor set. Exponents greater than one do not affect the set of indices entering the gcd.",
+      "clause": "prime-index-decoding",
+      "conclusion": "Taking the gcd over the one-based indices of the distinct prime factors gives exactly the value of OEIS A289508 on this product.",
+      "definitions": "Mathlib primeCounting counts primes up to and including its argument. On a prime factor it returns the prime’s one-based index.",
+      "dependencies": "The decoding uses the finite set of distinct prime factors and the inclusive prime-counting function from Mathlib.",
+      "hypotheses": "The Heinz product is at least two for each admissible input, so it lies in the manuscript’s decoding domain.",
+      "nonvacuity": "A nonempty product of primes has at least one prime factor and hence supplies a nonempty collection of positive indices.",
+      "quantifiers": "The manuscript defines decoding for each natural input at least two. The target evaluates that decoding on the Heinz product at each allowed sequence index.",
+      "scope_and_credit": "The linked entry A289508 provides the decoding definition in Wiseman’s comment. The Lean goal uses it as the middle term of the original claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index, two, the gap is one, the Heinz value is two and its prime-index gcd is one.",
+      "clause": "first-index-and-nonempty-gaps",
+      "conclusion": "The README gives consequences of the declared domain that justify the decoding input. They impose no additional independent premise on either equality.",
+      "definitions": "The gap list is obtained from the increasing divisor list, and the Heinz number multiplies its positive-indexed primes.",
+      "dependencies": "The consequences use the positive-divisor endpoint properties and the lower bound of two for each enumerated prime.",
+      "hypotheses": "The distinct divisors one and the input follow from the lower bound, which is the only independent premise.",
+      "nonvacuity": "The endpoint argument yields a positive gap across the whole domain, so the gap gcd and prime-index gcd both receive actual members.",
+      "quantifiers": "The stated nonemptiness and positivity hold for every input satisfying the universal implication’s lower bound.",
+      "scope_and_credit": "The offset is stated in the original OEIS entry. The README makes its consequences explicit for Wiseman’s three-term identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gap gcd over a singleton is its gap value. Passing from the gap list to its finset does not change a gcd when gaps repeat.",
+      "clause": "complete-three-term-identity",
+      "conclusion": "The README equality chain is equivalent to two equalities with a common left side by symmetry and transitivity. Lean asserts their conjunction in the proving direction.",
+      "definitions": "The left side is the shifted-divisor gcd. The two right sides are the decoded Heinz prime-index gcd and the gcd of the consecutive gaps.",
+      "dependencies": "The two equalities depend on the four local definitions in the target and on prime factors, prime counting and finite-set gcd in Mathlib.",
+      "hypotheses": "Only the displayed sequence bound is assumed. All gcd arguments and the Heinz number are constructed from that same input.",
+      "nonvacuity": "At two the shifted divisors are zero and one, the Heinz prime index is one and the only gap is one.",
+      "quantifiers": "Both equality obligations apply at every sequence index in the same universal quantifier with a lower bound of two.",
+      "scope_and_credit": "This is the full assertion in Wiseman’s comment of 16 October 2019. Trureturing Blueprint Theorem 1.6 records the later proof of both equalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3871eb5ad9b34bc773bcdf76ebd3d08b23cc5c284c6a5ead71ff1ec269b30bff",
+  "repository": "lean4human/L4H-20261210-221837-47E8-WisemanDivisorDifferenceGcdHeinz",
+  "reviewer_operation": "site-review-mnQFtuUVLVoPPopqJdSCZIg7o1Ty2V-1b_Ym9_Lphak",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original source is Gus Wiseman’s dated OEIS A258409 comment with its Name, Offset and linked definitions A328023 and A289508. The anchored clauses account for the full input range, the ordered divisor list and its adjacent differences, the two sequence operations in the middle term, the shifted-divisor gcd and both equalities. The domain also supplies the nonemptiness needed for the Heinz product and its decoding. This matches both the frozen README and the complete target. The fixed Trureturing Blueprint and Lean theorem cover that same assertion.",
+  "source_digest": "57acadb51e01a67fdffb77d1d2c6a0fd854b20858fe57a4664234d11924cfec5",
+  "target_id": "proposition"
+}
